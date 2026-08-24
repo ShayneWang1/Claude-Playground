@@ -13,7 +13,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 client = Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
-MODEL = "claude-3-5-sonnet-20241022"
+# claude-3-5-sonnet-20241022 已于 2025-10-28 退役，会返回 404
+MODEL = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-4-5-20250929")
 
 # ---------- 1. 用 JSON Schema 定义「加法」工具 ----------
 tools = [
